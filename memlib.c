@@ -14,10 +14,6 @@ static void *mem_brk = NULL;
 static void *mem_max_addr = NULL;
 
 void mem_init(void) {
-    if (mem_start_brk != NULL) {
-        return;
-    }
-
     const size_t max_heap = 1ULL << 30;
     void *region = mmap(NULL, max_heap, PROT_READ | PROT_WRITE,
                         MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
@@ -29,6 +25,12 @@ void mem_init(void) {
     mem_start_brk = region;
     mem_brk = region;
     mem_max_addr = (char *)region + max_heap;
+}
+
+void mem_reset(void) {
+    if (mem_start_brk != NULL) {
+        mem_brk = mem_start_brk;
+    }
 }
 
 void *mem_sbrk(int incr) {
@@ -62,4 +64,3 @@ size_t mem_pagesize(void) {
     long pagesize = sysconf(_SC_PAGESIZE);
     return pagesize > 0 ? (size_t)pagesize : 4096;
 }
-

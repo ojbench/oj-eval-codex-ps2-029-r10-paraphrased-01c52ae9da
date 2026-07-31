@@ -4,6 +4,7 @@
 #include <stddef.h>
 
 void mem_init(void);
+void mem_reset(void);
 void *mem_sbrk(int incr);
 void *mem_heap_lo(void);
 void *mem_heap_hi(void);
@@ -11,4 +12,3 @@ size_t mem_heapsize(void);
 size_t mem_pagesize(void);
 
 #endif
-

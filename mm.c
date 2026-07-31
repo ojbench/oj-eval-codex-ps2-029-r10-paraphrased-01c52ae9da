@@ -35,6 +35,12 @@ static void place(void *bp, size_t asize);
 static void check_block(void *bp);
 
 int mm_init(void) {
+    if (heap_listp != NULL) {
+        mem_reset();
+    } else {
+        mem_init();
+    }
+
     if ((heap_listp = mem_sbrk(4 * WSIZE)) == (void *)-1) {
         return -1;
     }
@@ -252,4 +258,3 @@ void mm_checkheap(void) {
         }
     }
 }
-
